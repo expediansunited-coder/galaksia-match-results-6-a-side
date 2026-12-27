@@ -1806,6 +1806,9 @@ def run():
                     raw = download_file_bytes(drive, lf['id'])
                     league_logo = Image.open(io.BytesIO(raw)).convert('RGBA')
 
+                    if _norm(league) not in ('psmf', 'pkfl'):
+                        league_logo = remove_edge_background(league_logo)
+
             label_text = f"GP23 {tab}"
 
             score_line = f"{home_team} {home_score} - {away_score} {away_team}"
